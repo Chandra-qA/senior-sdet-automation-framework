@@ -1,0 +1,72 @@
+
+# # Python
+# __pycache__/
+# *.py[cod]
+
+# # Virtual environment
+# .venv/
+# venv/
+
+# # Environment files
+# .env
+# .env.*
+# !.env.example
+
+# # Test execution
+# .pytest_cache/
+# .coverage
+# htmlcov/
+
+# # Reports and artifacts
+# reports/*
+# screenshots/*
+# traces/*
+# logs/*
+
+# # Code quality
+# .ruff_cache/
+# .mypy_cache/
+
+# # IDE
+# .vscode/
+# .idea/
+
+# # OS
+# .DS_Store
+# Thumbs.db
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Pytest
+.pytest_cache/
+
+# Reports and artifacts
+reports/*
+!reports/.gitkeep
+
+screenshots/*
+!screenshots/.gitkeep
+
+traces/*
+!traces/.gitkeep
+
+logs/*
+!logs/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# Code quality
+.ruff_cache/
+.mypy_cache/

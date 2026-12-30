@@ -1,0 +1,32 @@
+
+# Browser automation
+playwright
+
+# Test framework
+pytest
+pytest-xdist
+pytest-html
+allure-pytest
+
+# API automation
+requests
+jsonschema
+pydantic
+
+# Test data
+faker
+python-dotenv
+pyyaml
+
+# Authentication
+pyotp
+PyJWT
+authlib
+
+# Database
+sqlalchemy
+psycopg2-binary
+
+# Code quality
+ruff
+mypy
