@@ -9,6 +9,7 @@ from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_
 from config.browser_config import browser_config
 from config.logging_config import get_logger
 from src.core.browser_manager import BrowserManager
+from src.core.api_client import APIClient
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -189,3 +190,20 @@ def browser(playwright: Playwright) -> Browser:
 
     logger.info("Closing browser")
     browser_instance.close()
+
+
+@pytest.fixture(scope="function")
+def api_client() -> APIClient:
+    """
+    Provide an isolated API client for each test.
+    Close the HTTP session after test execution.
+    """
+    client = APIClient()
+
+    logger.info("API client fixture created")
+
+    yield client
+
+    client.close()
+    logger.info("API client fixture closed")
+
