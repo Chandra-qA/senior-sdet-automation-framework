@@ -1,0 +1,15 @@
+environment: qa
+
+application:
+  base_url: "https://your-qa-application-url.com"
+
+api:
+  base_url: "https://your-qa-api-url.com"
+
+timeouts:
+  default: 30
+  explicit: 10
+
+browser:
+  name: chromium
+  headless: true

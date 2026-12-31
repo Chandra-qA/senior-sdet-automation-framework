@@ -1,0 +1,15 @@
+environment: dev
+
+application:
+  base_url: "https://your-dev-application-url.com"
+
+api:
+  base_url: "https://your-dev-api-url.com"
+
+timeouts:
+  default: 30
+  explicit: 10
+
+browser:
+  name: chromium
+  headless: true

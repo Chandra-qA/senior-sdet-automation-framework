@@ -30,3 +30,6 @@ psycopg2-binary
 # Code quality
 ruff
 mypy
+
+PyYAML
+python-dotenv
