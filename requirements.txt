@@ -2,7 +2,7 @@
 # Browser automation
 playwright
 
-# Test framework
+# Test framework and reporting
 pytest
 pytest-xdist
 pytest-html
@@ -10,13 +10,13 @@ allure-pytest
 
 # API automation
 requests
-jsonschema
+jsonschema>=4.0
 pydantic
 
 # Test data
 faker
 python-dotenv
-pyyaml
+PyYAML
 
 # Authentication
 pyotp
@@ -30,6 +30,3 @@ psycopg2-binary
 # Code quality
 ruff
 mypy
-
-PyYAML
-python-dotenv

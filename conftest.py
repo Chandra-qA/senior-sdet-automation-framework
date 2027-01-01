@@ -10,6 +10,11 @@ from config.browser_config import browser_config
 from config.logging_config import get_logger
 from src.core.browser_manager import BrowserManager
 from src.core.api_client import APIClient
+from src.utilities.test_data_reader import load_test_data
+from src.utilities.test_data_factory import TestDataFactory
+from src.api.validators.response_validator import ResponseValidator
+from src.api.services.user_service import UserService
+from src.api.validators.schema_validator import SchemaValidator
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -207,3 +212,36 @@ def api_client() -> APIClient:
     client.close()
     logger.info("API client fixture closed")
 
+
+@pytest.fixture(scope="session")
+def login_test_data():
+    """Provide login test data to UI tests."""
+    return load_test_data("login_data.json")
+
+
+@pytest.fixture(scope="session")
+def csv_login_test_data():
+    """Provide CSV login test data."""
+    from src.utilities.test_data_reader import load_csv_data
+
+    return load_csv_data("login_data.csv")
+
+@pytest.fixture
+def test_data_factory():
+    """Provide a TestDataFactory instance to tests."""
+    return TestDataFactory()
+
+@pytest.fixture(scope="session")
+def response_validator():
+    """Provide reusable API response validation."""
+    return ResponseValidator()
+
+@pytest.fixture
+def user_service(api_client):
+    """Provide a user API service."""
+    return UserService(api_client)
+
+@pytest.fixture(scope="session")
+def schema_validator():
+    """Provide reusable JSON schema validation."""
+    return SchemaValidator()

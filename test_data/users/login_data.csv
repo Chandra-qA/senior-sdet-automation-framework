@@ -1,0 +1,5 @@
+test_case,email,password,expected_result
+valid_login,valid@example.com,ValidPass123,success
+invalid_login,invalid@example.com,WrongPass123,failure
+empty_email,,ValidPass123,failure
+empty_password,valid@example.com,,failure
